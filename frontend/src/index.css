@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0a0a0a;
+  --color-surface: #121212;
+  --color-primary: #00f7ff;
+  --color-secondary: #00ff41;
+  --color-accent: #7000ff;
+  --color-muted: #525252;
+
+  --backdrop-blur-xs: 2px;
+
+  --font-sans: Inter, sans-serif;
+
+  --animate-scan: scan 2s linear infinite;
+
+  @keyframes scan {
+    0% {
+      transform: translateY(-100%)
+    }
+
+    100% {
+      transform: translateY(100%)
+    }
+  }
+}
+
+/* Custom Utilities */
+@layer utilities {
+  .glass {
+    @apply bg-surface/30 backdrop-blur-xl border border-white/10 shadow-xl;
+  }
+
+  .glass-card {
+    @apply bg-surface/30 backdrop-blur-xl border border-white/10 shadow-xl rounded-xl p-6 hover:border-primary/30 transition-colors duration-300;
+  }
+
+  .input-field {
+    @apply w-full bg-black/40 border border-white/10 rounded-lg px-4 py-3 outline-none focus:border-primary focus:ring-1 focus:ring-primary/50 transition-all text-white placeholder-white/30;
+  }
+
+  .cyber-button {
+    @apply relative overflow-hidden bg-primary/10 text-primary border border-primary/50 transition-all duration-300 rounded-lg px-6 py-3 font-semibold uppercase tracking-wider backdrop-blur-sm flex items-center justify-center gap-2;
+  }
+
+  .cyber-button:hover {
+    @apply bg-primary/20;
+    box-shadow: 0 0 20px rgba(0, 247, 255, 0.4);
+  }
+
+  .cyber-button-secondary {
+    @apply relative overflow-hidden bg-secondary/10 text-secondary border border-secondary/50 transition-all duration-300 rounded-lg px-6 py-3 font-semibold uppercase tracking-wider backdrop-blur-sm flex items-center justify-center gap-2;
+  }
+
+  .cyber-button-secondary:hover {
+    @apply bg-secondary/20;
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.4);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+  }
+}
+
+/* Base Styles */
+@layer base {
+  body {
+    @apply bg-background text-white antialiased font-sans;
+    background-image: radial-gradient(circle at 50% 0%, #1a1a1a 0%, #0a0a0a 100%);
+    min-height: 100vh;
+  }
+}
